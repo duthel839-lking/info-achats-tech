@@ -79,13 +79,13 @@ dialog input, dialog select { border:1px solid #9ca3af; border-radius:10px; }
   <button class="menu-bouton" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path class="barres" d="M4 6h16M4 12h16M4 18h16"/><path class="croix" d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
-  <div id="menu"><a href="index.html">Accueil</a><a href="produits.html">Produits</a><a href="info.html">Info</a></div>
+  <div id="menu"><a href="index.html">Accueil</a><a href="produits.html">Produits</a><a href="info.html">Infos</a></div>
 </nav>
 <script src="menu.js"></script>
 
 <header>
   <h1>Nos produits</h1>
-  <p>Les appareils proposés par IAT.</p>
+  <p>Découvrez les appareils proposés par IAT.</p>
   <p class="paiements">Commande sur WhatsApp · Mobile Money · Airtel Money</p>
 </header>
 
@@ -105,7 +105,7 @@ dialog input, dialog select { border:1px solid #9ca3af; border-radius:10px; }
       <option>Mobile Money</option>
       <option>Airtel Money</option>
     </select></label></p>
-    <p>Aucun paiement n’est prélevé sur ce site.</p>
+    <p>Aucun paiement n’est effectué sur ce site.</p>
     <button id="valider">Commander sur WhatsApp</button>
     <p id="resume" role="status"></p>
   </div>
@@ -298,7 +298,7 @@ $("valider").onclick = () => {
   const qte = Number($("qte").value);
   const paiement = $("paiement").value;
   if (!nom || !Number.isInteger(qte) || qte < 1 || !paiement) {
-    $("resume").textContent = "Indiquez votre nom, une quantité valide et un mode de paiement.";
+    $("resume").textContent = "Veuillez indiquer votre nom, une quantité valide et un mode de paiement.";
     return;
   }
   const message = "Commande de " + nom + " : " + qte + " x " + choisi.nom + "\nPrix affiché : " + choisi.prix + "\nMode de paiement : " + paiement;
@@ -309,7 +309,7 @@ $("valider").onclick = () => {
     const lien = document.createElement("a");
     lien.href = url;
     lien.textContent = "Ouvrir WhatsApp";
-    $("resume").replaceChildren("Appuyez sur Envoyer dans WhatsApp pour transmettre la commande. ", lien);
+    $("resume").replaceChildren("Dans WhatsApp, appuyez sur « Envoyer » pour transmettre votre commande. ", lien);
   } else {
     $("resume").textContent = message + ". Présentez ce message en magasin.";
   }
